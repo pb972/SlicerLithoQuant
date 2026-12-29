@@ -1,0 +1,99 @@
+LithoQuant 2.0.0 alpha 54 | 3D Slicer 5.12.4 | Research use only
+Developed by Piotr Bryniarski, MD, PhD, with assistance from ChatGPT.
+
+LQ scans DICOM headers and samples images for preview before importing only the confirmed series. Select phases manually if suggestions are uncertain. An incomplete delayed series may be skipped. An incomplete noncontrast series stops import. Verify the noncontrast series before analysis. If the delayed phase is missing, proceed without it. Stop if the noncontrast series is unavailable.
+
+In CT only, use 35 mm, 60 mm or 100 mm to change all three fields of view without changing slices. Switching kidneys retains the scale. Click the active kidney again to fit the whole kidney.
+After analysis, select CT only and choose Right kidney or Left kidney. Return to the panel to add a stone. New stone centers the selected kidney and displays a 3D box. Verify the side on CT before applying the contour.
+For multiple CT studies, check the patient name, ID, date and description. Click a row and choose “Import selected study”. Counts include regular 3D CT series only. A single study proceeds automatically. Cancel if unsure.
+Select the DVD drive or mounted ISO root. LQ scans nested folders including IMAGE\1, skipping known support folders and scripts. For missing series, select the individual study folder directly. Check slice counts and phases before confirmation.
+
+LQ looks for regular single-frame CT stacks (at least three slices). Dose reports, localizers, multiframe and inconsistent stacks may be omitted. Review the series list and confirm the phase visually even for W/O or NCCT. Use independent Slicer DICOM import to inspect omitted series.
+Experimental collecting system filter. After reconstruction, automatic foci with a minimum voxel-center distance over 2 mm to the contrast mask are held out of the current total for review. This cutoff is unvalidated. Review orange foci in 3D (red when selected) on CT and enable or exclude individually. Disable filtering for poor registration or incomplete filling. Manual decisions take precedence. Use the original NCCT column for comparisons. LithoQuant_NCCT.seg.nrrd preserves the automatic mask when distant foci are found.
+
+Advanced options below step 2 are collapsed by default. Expand before importing to change segmentation settings, study code or output folder. Loading a native series manually from the DICOM Database opens the section for CT confirmation in HU.
+
+The green border indicates that the start button is enabled. Check the selected series before confirming.
+
+Recalculation uses the same central progress window. After confirmation the progress window shows the current stage and elapsed time. After loading native CT the bar counts completed stages of unequal duration. Blocking Slicer calls may pause animation. The window closes before review or after results.
+
+Step 1 starts on a readable CD/DVD or the Desktop. Select the drive or folder containing the studies. Each import creates a temporary database and checks CT instance IDs against the source folder. Missing images on the original medium cannot be detected. Keep the disc mounted. Save your work and close the scene or restart Slicer to restore the previous database. Do not store additional studies in the temporary database.
+
+UKM | Research prototype. Unvalidated. Do not use for procedural planning.
+Keep your previous version separately. Enable only one LithoQuant module path and restart. Choose Urology > LithoQuant. Auto-open is optional. Choose language. Import the study folder with all phases via step 1. Source files are linked, so keep them accessible. Review suggested series before import. Use the lists and slider to check 15 unregistered samples. Experimental suggestions use description, time and the fraction of smoothed central pixels between 90 and 190 HU. No organ segmentation is performed at this step. Verify patient and phases. Confirm also verifies noncontrast CT in HU. Choose no excretory phase to skip the overlay. Set the study code, output folder and segmentation options before import. Confirmation starts measurement automatically. LQ will process both kidneys before opening the review windows if both phases were loaded. Step 2 reopens selection within the current database. Repeat step 1 to choose from all source series. Use DICOM Database for manual selection or unsupported series. Manual workflow follows. For an existing study skip import and open the database via step 2. Select one noncontrast CT series and click Load. Verify patient and phase. Confirm HU and click Recalculate stone volume. Answer Yes to return to DICOM Database for the delayed phase. Load one new CT series from the same study. Patient ID and Study Instance UID must match and Series Instance UID must differ. Phase is not identified automatically. No skips the overlay. To cancel, return to LithoQuant without loading. Retry from the collecting system panel. The UI pauses during computation. Scroll through the axial slices of each kidney, comparing contours, stones and contrast. Continue, Esc or closing the window keeps the temporary preview. Hide it if alignment is uncertain. Repeat after any input changes.
+Reopen previews via Review slices. Cyan marks the collecting system contour and orange marks included stones on the 1 mm preview grid. Verify against original CT.
+Coarse skeletal alignment, local rigid registration, 1 mm sampling, delayed CT ≥240 HU, increase >110 HU, native <200 HU. Experimental thresholds can omit branches and include unrelated tissue. No collecting system editing or export. Stone measurements remain independent.
+
+In PCNL view, choose Prone (posterior) or Supine – Galdakao-Valdivia (default, operator on the selected flank, 20° posterior to lateral). With a selected side the body is horizontal. For the left kidney the head is on screen left in Prone and right in Supine. For the right kidney the directions reverse. Right and Left specify the observer side. Both and Automatic follow the selected focus. Without a defined side or focus, the view defaults to posterior with head up and displays a prompt. Reset view restores the selected preset.
+Only the camera changes. The model retains the CT anatomy and does not predict organ displacement after repositioning. Checkboxes control visibility only. Only preview anatomy surfaces are smoothed. Stone geometry and measurement masks are unchanged.
+Enlarge 3D switches to a single view. Back to four views or clicking a stone restores the CT views.
+
+3D view after measurement
+RIRS shows a translucent kidney and included foci. PCNL adds available colon, ribs 11–12, vertebrae T11–L5, lower lung lobes and liver on the right or spleen on the left. Missing masks are listed. Stones only hides organs.
+Yellow = included, red = selected and included. Automatic follows the focus list. Click a stone to centre CT slices. Drag to rotate. Posterior and Reset view reorient the camera. Edits appear after confirmation.
+Research and orientation only. Masks may be incomplete or incorrect. No vascular map or access path is provided. Verify on source CT. Preview actors are not exported.
+
+The panel beside the CT views shows automatic and current volume (mm³) and Core50 (HU). Click “Show stone volume and density results” for all HU measurements for each focus.
+
+Hover over a HU header or value for an explanation in either results view.
+
+Drag the vertical divider. Narrow panels and tables scroll independently. CT only: return using the toolbar button or Ctrl+Shift+L. Full results: return with the button or Esc.
+
+If confirmation is missing, click OK. Only for non-contrast CT in HU, tick the yellow box (1), then click the green button (2).
+
+After measurement click Add DICOM demographics to CSV. Verify identity and
+dates. Once confirmed, LithoQuant.csv contains personal health information.
+Edits update this file. Removal affects only this file, not copies or study ID.
+Load original CT through DICOM. Missing values are blank. Age is at CT.
+Close Slicer and replace the old LithoQuant directory with the entire new
+directory. For first installation, add the folder containing LithoQuant.py
+in Edit > Application Settings > Modules > Additional module paths and restart.
+Install TotalSegmentator and run the total task once before automatic use.
+
+1. Open LithoQuant. Choose English under Język / Language. This preference
+   persists. Slicer's own language and third-party messages are independent.
+2. Select the non-contrast CT in HU. Run TotalSegmentator (Fast with automatic device selection
+   by default). Check Force CPU to require CPU processing. Alternatively,
+   disable TotalSegmentator and select the full existing segmentation from
+   the same CT, including both kidneys, ribs and vertebrae.
+3. Confirm the CT type, enter a study ID and choose an output folder.
+   Click Recalculate stone volume. Review each focus in all three views.
+4. For optional expansion without drawing, select a focus and choose a strict HU
+   cutoff in Expand up to 2 mm. Review the pink addition and volume change.
+   Apply expansion saves it. Discard preview leaves the mask unchanged.
+   Each accepted expansion starts the next measurement from the updated mask.
+   Space toggles contours. Enlarging opens a box directly. Move and resize it in all three views.
+   Changing the threshold immediately highlights added voxels in pink inside the box.
+   The preview includes disconnected above-threshold voxels. Check for nearby bone.
+   Overlap counts once and other foci are excluded. To reduce a stone, select the threshold
+   after starting correction. Outline the part to change on one slice, right-click
+   to close and select 3D bounding box. Fit the box around that part in all three views.
+   Refresh 3D preview after moving the box. Review the final mask and volumes
+   before applying. Reduction removes only existing mask voxels inside the box.
+   The automatic threshold is ≥250 HU. Corrections use a strict > threshold.
+5. LithoQuant.csv includes times, available scan settings, volume and HU.
+LithoQuant.seg.nrrd contains included stones only, one segment per stone.
+No included stones yields an empty mask. Load with the original CT.
+Both files update after edits. Close the CSV in Excel before editing.
+TotalSegmentator.seg.nrrd is saved automatically once per run. It preserves the full anatomy used for analysis, including previously loaded anatomy. Stone edits leave this file unchanged. Save CT series separately.
+
+Upgrading: remove the previous AutoRenalStone module path, add the folder containing LithoQuant.py and restart Slicer. Keep your earlier results.
+
+1.9.7: Core50 averages the deepest half of each focus on the 0.5 mm grid,
+rounded up, sharing boundary ties proportionally. Totals weight by selected counts.
+P95 pools native CT values whose voxel centres fall in included masks (nearest
+neighbour, no extra threshold). Native count 1–4: *; no samples: blank P95.
+These exploratory metrics follow the current contours; totals use included foci only.
+
+Dmax 3D (mm): maximum distance between exposed voxel face centres in the current focus mask. Summary rows show the maximum among included foci. Truncated fragments have no diameter. Hover over a (!) list entry for the original automatic review reason.
+Slice views center on the selected focus after measurement and delayed-phase review. A new measurement with a focus resets whole CT to 60 mm. Large stones expand the field as needed.
+
+The left noncontrast CT panel shows the corresponding list number beside each included stone on the current slice.
+Yellow 3D labels match the stone list for each kidney. Rotate to separate overlapping stones. Labels may be hidden if space is limited.
+
+Alpha 14. The automatic collecting system preview filter uses the kidney mask and nearby dense structures. It does not change stone measurements. It may miss separately opacified segments or retain attached artifacts. Repeat reconstruction after updating and compare against both CT series. Research only.
+
+During editing select a field of view of 35, 60 or 100 mm. Smaller values zoom in further. The current slices are preserved. The review preset is restored after editing.
+New stones use the 3D bounding box only. Select >250 HU (default), >200, >150 or >100 HU. Move and resize the box around one stone in all three views. The pink preview updates automatically. All pink areas count as one stone. Current and original masks of other foci are excluded. Check for nearby bone and verify the volume before clicking Apply contour.
+
+TRUNCATED — Check the full CT. Choose Enable and confirm to include only the segmented fragment in the current total. Disable reverses this. The automatic total stays unchanged. Contour editing and Dmax are unavailable for these fragments.

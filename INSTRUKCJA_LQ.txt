@@ -1,0 +1,282 @@
+LithoQuant 2.0.0 alpha 54 | 3D Slicer 5.12.4 | Windows
+Developed by Piotr Bryniarski, MD, PhD, with assistance from ChatGPT.
+
+Import wybranych faz
+Po wskazaniu folderu LQ sprawdza nagłówki DICOM i odczytuje próbki obrazów do podglądu. Jeśli rozpozna fazy, wstępnie wybiera TK bez kontrastu i fazę wydalniczą. Sprawdź propozycję lub wskaż serie ręcznie. Dopiero po potwierdzeniu program dodaje do bazy wybrane serie. Aby ponownie wybrać spośród wszystkich serii z nośnika, powtórz krok 1. Krok 2 obejmuje tylko serie w bieżącej bazie.
+
+Niepełną fazę wydalniczą można pominąć. Niepełna seria natywna zatrzymuje import. Sprawdź serię bez kontrastu przed analizą. Jeśli brakuje fazy wydalniczej, wybierz „Bez fazy wydalniczej”. Jeśli brakuje TK bez kontrastu, przerwij analizę.
+
+W widoku „Tylko TK” przyciski 35 mm, 60 mm i 100 mm zmieniają pole widzenia trzech przekrojów bez zmiany warstwy. Wybór drugiej nerki zachowuje skalę. Ponowne kliknięcie aktywnej nerki przywraca widok całej nerki.
+Po analizie kliknij „Tylko TK”, następnie „Nerka prawa” lub „Nerka lewa”. Wróć do panelu, aby dodać złóg. „Nowy złóg” centruje wybraną nerkę i pokazuje ramkę. Sprawdź stronę na TK przed zatwierdzeniem obrysu.
+Jeśli płyta zawiera kilka badań TK, sprawdź nazwisko, ID, datę i opis. Kliknij jeden wiersz i „Importuj wybrane badanie”. Liczniki dotyczą spójnych serii 3D TK. Przy jednym badaniu program przechodzi dalej automatycznie. Jeśli nie możesz rozpoznać badania, kliknij „Anuluj”.
+W kroku 1 możesz wskazać cały napęd DVD lub zamontowany obraz ISO. LQ przeszukuje podfoldery, np. IMAGE\1, także gdy nazwy serii są liczbami. Pomija znane katalogi aplikacji i dokumentacji oraz skrypty. Jeśli brakuje serii, wskaż bezpośrednio folder jednego badania. Sprawdź liczbę warstw i wybór faz przed zatwierdzeniem.
+
+Eksperymentalny filtr UKM działa po rekonstrukcji osobno dla każdej nerki. Pomija w aktualnej sumie automatyczne ogniska, jeśli minimalna odległość między środkami wokseli ogniska i maski kontrastu przekracza 2 mm. To robocza granica bez walidacji. Pomarańczowe ogniska w 3D czekają na sprawdzenie (wybrane jest czerwone). Sprawdź TK i kliknij Włącz lub Wyłącz. Niepełne zakontrastowanie lub błędne dopasowanie może wykluczyć złóg. Wtedy odznacz filtr w sekcji UKM. Decyzje ręczne mają pierwszeństwo. Wynik automatyczny NCCT pozostaje w CSV, a przy wykryciu odległych ognisk także w LithoQuant_NCCT.seg.nrrd. Do porównania z KSC używaj wyniku NCCT sprzed filtrowania.
+
+Sekcja „Opcje zaawansowane” pod krokiem 2 jest domyślnie zwinięta. Rozwiń ją przed importem, aby zmienić ustawienia segmentacji, kod badania lub folder wyników. Po ręcznym wczytaniu serii natywnej z DICOM Database sekcja rozwinie się automatycznie, aby umożliwić potwierdzenie TK w HU.
+
+Zielona ramka oznacza, że przycisk rozpoczęcia analizy jest aktywny. Przed potwierdzeniem sprawdź wybrane serie.
+
+Po zatwierdzeniu faz pojawia się okno postępu. Podaje bieżący etap i czas od zatwierdzenia. Po wczytaniu serii natywnej pasek pokazuje ukończone etapy. Etapy mają różny czas trwania. Podczas operacji blokujących Slicer animacja może chwilowo stanąć. Okno znika przed podglądem UKM lub po wyświetleniu wyników.
+
+Krok 1 otwiera okno wyboru na dostępnej płycie CD/DVD lub na Pulpicie. Wskaż napęd lub folder z badaniami. LQ tworzy tymczasową bazę dla każdego importu i porównuje unikalne identyfikatory obrazów TK wybranych serii z wpisami bazy. Nie wykryje warstw brakujących już na płycie. Pozostaw płytę w napędzie do końca pracy. Aby wrócić do stałej bazy, zapisz pracę i zamknij scenę lub uruchom ponownie Slicer. Nie przechowuj innych badań w bazie tymczasowej.
+
+UKM | Prototyp badawczy bez walidacji. Nie używaj do planowania zabiegu.
+Instalacja. Zamknij Slicer, zachowaj poprzednią wersję osobno i podmień folder LithoQuant. W Additional module paths pozostaw tylko jedną ścieżkę do modułu. Po restarcie wybierz Urology > LithoQuant. Autostart można włączyć na dole panelu.
+Wybierz język.
+1. Kliknij „Importuj badanie pacjenta z folderu DICOM” i wskaż napęd lub folder z badaniami. Slicer dodaje odnośniki do plików. Nie przenoś ich i pozostaw nośnik podłączony. Po imporcie baza pozostaje otwarta.
+2. Sprawdź i wybierz fazy TK. Okno pojawia się automatycznie przed importem. Sprawdź pacjenta i obie fazy. Lista pokazuje numer serii, czas, liczbę obrazów i grubość warstwy. Suwak pokazuje 15 przykładowych warstw w każdej serii bez dopasowania anatomicznego. W razie potrzeby zmień wybór. Wybierz „Bez fazy wydalniczej”, aby pominąć UKM. Przycisk zatwierdzenia potwierdza również natywną TK w HU.
+Po zatwierdzeniu faz pomiar rozpoczyna się automatycznie. Ustaw kod badania, folder i tryb segmentacji przed importem. Po pomiarze LQ uruchomi podgląd UKM, jeśli zatwierdzono obie fazy. Ponowne zatwierdzenie w kroku 2 uruchamia nowy pomiar. DICOM Database umożliwia wybór ręczny, także dla wcześniej zarejestrowanych badań. W trybie ręcznym załaduj jedną serię, potwierdź TK w HU, a po pomiarze odpowiedz na pytanie o fazę opóźnioną.
+Propozycje są eksperymentalne. LQ porównuje opisy, czas i udział pikseli 90–190 HU po wygładzeniu w centralnej części obrazów. Nie rozpoznaje narządów na tym etapie. Import LQ pomija raporty dawki, topogramy, serie wieloklatkowe, serie z mniej niż trzema obrazami i serie o niespójnej geometrii. Sprawdź kompletność listy. Do przeglądania pominiętych serii użyj niezależnego importu w module DICOM. Nazwy takie jak W/O, NCCT i bez kontrastu są jedynie wskazówką. Zawsze sprawdź fazę i kompletność serii przed pomiarem.
+Po pomiarze oraz po podglądzie UKM trzy przekroje TK wracają do zaznaczonego ogniska. Przy nowym pomiarze ustawienie „Cała TK” zmienia się na 60 mm, jeśli jest ognisko. Duże złogi mogą wymagać szerszego pola.
+LQ przetwarza obie nerki przed otwarciem podglądów UKM. Później możesz ponowić wybór w Wizualizacji 3D → Rekonstrukcja UKM. Obliczenia blokują interfejs na czas przetwarzania. Dla każdej nerki przejrzyj suwakiem przekroje osiowe (prawa strona pacjenta po lewej ekranu). Δ RAS to przesunięcie środka obszaru z TK bez kontrastu do fazy wydalniczej. Porównaj obrysy nerki, położenie złogów i wypełnienie kielichów w całym zakresie. W razie wątpliwości ukryj UKM i sprawdź dopasowanie w TK.
+5. „Kontynuuj”, Esc lub zamknięcie okna zachowuje podgląd UKM w bieżącej sesji. Ukryj lub ustaw przezroczystość. Ponowne uruchomienie usuwa poprzedni podgląd UKM. Po zmianie danych powtórz obliczenia.
+W panelu UKM wybierz „Przekroje UKM” dla wybranej nerki. Podgląd zapamiętuje warstwę do zmiany danych lub zamknięcia sesji. Turkus oznacza obrys UKM, pomarańczowy wliczone złogi na siatce podglądu 1 mm. Położenie i granice sprawdź w źródłowym TK.
+Metoda: wstępna korelacja struktur kostnych, lokalne sztywne dopasowanie każdej nerki, siatka 1 mm, próg 240 HU, przyrost >110 HU, odrzucenie miejsc ≥200 HU w TK natywnej i drobnych składowych. Progi i kontrola dopasowania są eksperymentalne. Mogą zniknąć kielichy i okolice kamieni, pozostać kości, moczowód lub inne struktury. Kolor pokazuje przypuszczalny zasięg kontrastu. Brak ręcznej korekty UKM i eksportu tej maski. Wyniki pomiaru złogów pozostają niezależne.
+
+W trybie PCNL wybierz „Widok PCNL”. Prone pokazuje model od tyłu. Domyślny widok Supine – Galdakao-Valdivia pokazuje go od strony operatora, pod kątem 20° ku tyłowi względem widoku bocznego. Przy wybranej stronie oś ciała jest pozioma. Dla lewej nerki głowa jest po lewej w Prone i po prawej w Supine. Dla prawej nerki odwrotnie.
+Prawa lub Lewa ustawia stronę obserwacji. Przy ustawieniu Obie lub Automatycznie decyduje wybrane ognisko. Bez wybranego ogniska i jednoznacznej strony program pokazuje widok od tyłu z głową u góry i wyświetla komunikat. Resetuj widok przywraca wybraną perspektywę.
+Zmienia się wyłącznie kamera. Model zachowuje anatomię z TK i nie przewiduje przemieszczenia narządów po zmianie pozycji pacjenta. Pola wyboru zmieniają widoczność struktur bez zmiany wyników. Wygładzanie dotyczy tylko powierzchni anatomicznych w podglądzie. Kamienie i maski pomiarowe pozostają bez zmian.
+Powiększ 3D przełącza na pojedynczy widok. Wróć do 4 widoków przywraca przekroje TK. Kliknięcie kamienia także przywraca przekroje.
+
+Wizualizacja 3D po obliczeniu
+RIRS pokazuje półprzezroczystą nerkę i wliczone ogniska. PCNL dodaje dostępne maski okrężnicy, żeber XI–XII, kręgów T11–L5, dolnych płatów płuc i wątroby po prawej lub śledziony po lewej. Braki pokazuje panel. Tylko kamienie ukrywa narządy.
+Żółty = wliczone, czerwony = wybrane wliczone ognisko. Przy stronie Automatycznie wybór na liście przełącza nerkę. Kliknij kamień w 3D, by przejść do niego w TK. Przeciągnij, aby obrócić model. Widok od tyłu i Resetuj widok ustawiają kamerę. W czasie edycji widoczny jest ostatni zatwierdzony kształt.
+Wyłącznie do badań i orientacji przestrzennej. Maski mogą zawierać błędy. Brak widocznej struktury nie oznacza jej nieobecności. Model nie przedstawia naczyń ani bezpiecznego toru nakłucia. Sprawdź obrazy źródłowe. Podgląd nie jest zapisywany w plikach wynikowych.
+
+W panelu obok TK widać objętość automatyczną i aktualną (mm³) oraz Core50 (HU). Wszystkie parametry HU dla każdego ogniska znajdziesz po kliknięciu „Pokaż wyniki objętości i gęstości kamienia”.
+
+Najedź na nagłówek lub wartość w kolumnie HU, aby zobaczyć opis. Działa też w oknie Pełne wyniki.
+
+Przeciągnij pionową granicę panelu i TK. Wąski panel i tabela mają własne paski przewijania. Tylko TK: powrót przyciskiem na górnym pasku lub Ctrl+Shift+L. Pełne wyniki: wszystkie ogniska, powrót przyciskiem lub Esc.
+
+Jeśli zabraknie potwierdzenia serii, kliknij OK. Tylko dla TK bez kontrastu w HU zaznacz żółte pole (1), a potem kliknij zielony przycisk (2).
+
+Przejście z AutoRenalStone: w Edit > Application Settings > Modules usuń starą ścieżkę z Additional module paths i dodaj folder LithoQuant zawierający LithoQuant.py. Uruchom Slicer ponownie. Nie usuwaj wcześniejszych wyników. Kody ARS w przykładach to historyczne identyfikatory badań.
+
+Po pomiarze wybierz Dodaj dane DICOM do CSV. Sprawdź tożsamość i daty.
+Po potwierdzeniu LithoQuant.csv zawiera dane osobowe i wyniki. Każda
+kolejna korekta aktualizuje ten sam plik. Usuń dane DICOM z CSV dotyczy
+tylko bieżącego pliku, nie jego kopii. Wiek w latach na dzień TK, w razie
+braku dat z pola wieku w latach. Braki pozostają puste. Wymagana oryginalna
+seria w bazie DICOM Slicera. Kod badania wpisuj bez danych osobowych.
+Pomiar badawczy w TK bez kontrastu. Wersja do testów, bez walidacji klinicznej.
+
+Język / Language: wybierz Polski lub English na górze panelu.
+Wybór jest zapamiętywany. Aby wszystkie raporty były w jednym języku,
+wybierz go przed pomiarem. Zmiana języka nie przelicza TK. Kolejny zapis
+po korekcie aktualizuje LithoQuant.csv w aktualnym języku.
+Separator CSV: średnik. Polski: przecinek dziesiętny. English: kropka.
+
+1. Instalacja jednorazowa
+Rozpakuj cały ZIP np. do C:\SlicerMods. Zachowaj podfolder lqcore obok LithoQuant.py.
+W Slicerze: Edit > Application Settings > Modules > Additional module paths > Add.
+Wskaż katalog zawierający LithoQuant.py, np. C:\SlicerMods\LithoQuant.
+Zatwierdź i uruchom Slicer ponownie. Wyszukaj LithoQuant w Modules (kategoria Urology).
+To moduł Python, nie instaluj ZIP przez Extension Manager.
+Dla trybu automatycznego zainstaluj TotalSegmentator przez Extensions Manager.
+Przed pierwszym automatycznym pomiarem wykonaj w nim raz zadanie total z jakością Fast, żeby
+skonfigurować zależności i pobrać wagi. Przy gotowej segmentacji można ten krok pominąć.
+
+Po kliknięciu „Ponownie oblicz objętość złogów” postęp widać w centralnym oknie LithoQuant.
+Obok numeru etapu podany jest łączny czas od startu w minutach i sekundach.
+Etapy: maski narządów (pomijane przy gotowej anatomii), pomiar złogów, wyniki.
+Ruch paska nie oznacza procentu wykonania. Gdy Slicer czeka na zakończenie
+operacji, animacja i czas mogą się zatrzymać do kolejnego odświeżenia.
+Po zakończeniu sprawdź czas obliczeń nad tabelą.
+
+2. Pierwszy test z gotową anatomią
+W nowej scenie wybierz natywną TK przez przycisk DICOM w LQ. Dołącz pełną segmentację tej samej serii.
+W LithoQuant odznacz Uruchom TotalSegmentator. Wybierz TK i gotową anatomię.
+Potwierdź TK bez kontrastu w HU. Wpisz kod np. TEST024 i wybierz lokalny folder wyników.
+Kliknij Ponownie oblicz objętość złogów. Dla oryginalnych plików ARS024 oczekiwane wyniki:
+auto prawa 3112,000 mm³, lewa 242,000 mm³.
+Ognisko pomarańczowe 2,625 mm³ po prawej było odrzucone przez operatora.
+Nowa segmentacja TS może dać inne wyniki niż poprzednia maska.
+
+3. Tryb ręczny w DICOM Database
+Zamknij poprzednią scenę po zapisaniu potrzebnych danych. LithoQuant > Importuj badanie DICOM z folderu > DICOM Database > wybierz jedną serię
+bez kontrastu > Load. Sprawdź pacjenta i serię. W module pozostaw
+zaznaczone Uruchom TotalSegmentator. Potwierdź TK, wpisz pseudonim (litery bez polskich
+znaków, cyfry, _ lub -), sprawdź folder i kliknij Ponownie oblicz objętość złogów.
+Nie zmieniaj sceny podczas pracy. Pełna segmentacja może potrwać kilka minut lub dłużej,
+a interfejs może przejściowo nie odpowiadać. Nie potrzeba KSC ani ROI.
+Etykieta „auto” oznacza wynik algorytmu LQ 8.0.
+Program nie rozpoznaje sam kontrastu ani rotacji. Potrzebuje dwóch nerek i masek kości.
+
+4. Przegląd ognisk i korekta pomiaru
+Lista pokazuje do pięciu ognisk naraz. Kolejne zobaczysz po przewinięciu.
+Pod listą znajdziesz sekcję „Wprowadź poprawki ręcznie”.
+Wybierz na liście ognisko lub poruszaj się strzałkami. W układzie Four-up sprawdź
+trzy przekroje. Widoki centrują się na punkcie wewnątrz ogniska. Dwuklik na ognisku
+przywraca ten widok. Przycisk „Ukryj obrys” / „Pokaż obrys” lub spacja podczas
+przeglądu przełącza widoczność wybranego obrysu bez zmiany przekroju,
+powiększenia ani wyniku. Podczas rysowania przełącznik jest nieaktywny.
+Wybór innego ogniska lub dwuklik ponownie pokazuje jego obrys.
+Inne segmentacje ukryj w Data. Włącz / Wyłącz zmienia udział w wyniku.
+
+Każde ognisko ma stronę, numer i objętość w mm³. Wspólne ogniska liczą się raz.
+Zielone i niebieskie (!) wlicza auto. Niebieskie wymagają szczególnej uwagi.
+Pomarańczowe są poza wynikiem automatycznym.
+Lista obejmuje obiekty zachowane w maskach, nie struktury odrzucone np. przez filtr kości.
+Kolor wskazuje pochodzenie. Plus i minus oznaczają aktualny udział w sumie.
+Włącz / Wyłącz dotyczy całego ogniska. Dopisek „auto” przy Włącz lub
+Wyłącz wskazuje pierwotną decyzję programu. Kliknij ten przycisk, aby ją przywrócić
+bez cofania korekt kształtu. Złogi dodane ręcznie nie mają dopisku „auto”.
+Wyłączony obiekt nadal można wybrać i włączyć ponownie. Sama widoczność nie zmienia sumy.
+Korzystaj z narzędzi edycji w LithoQuant. Zmiany w osobnym module Segment Editor
+nie są przenoszone do pomiaru.
+Sprawdź też obrys obu nerek, wnęki i kości. Zero oznacza brak wykrycia przez algorytm.
+
+Objętość (mm³): Automatyczna to wynik przed decyzjami i korektami, a „Aktualna (automatyczna po ręcznej korekcie)”
+uwzględnia bieżące obrysy i wybór złogów. Gęstość (HU): średnia, odchylenie
+standardowe (SD), minimum i maksimum dla wliczonych złogów. Obie łącznie
+obejmuje wszystkie wliczone woksele obu nerek. Wybrane ognisko pokazano
+osobno, także gdy jest poza sumą. Kreska oznacza brak wartości, nie zero.
+LithoQuant.csv zapisuje się po każdej decyzji. Odczytaj wiersze SUMA, kolumnę
+Wynik mm3. Decyzja w wierszach SUMA pokazuje liczbę ręcznych decyzji/liczbę ognisk.
+Zamknij CSV w Excelu przed zmianą wyboru. Nieudany zapis cofa ostatnią zmianę.
+LithoQuant.seg.nrrd zawiera tylko wliczone złogi obu nerek po korektach.
+Przy braku złogów zapisuje się pusta maska. Do wizualizacji potrzebna jest oryginalna TK.
+TotalSegmentator.seg.nrrd zawiera pełną segmentację anatomiczną używaną do pomiaru, również przy wyborze gotowej anatomii. Program zapisuje ją automatycznie raz na badanie w folderze wyników. Korekty złogów nie zmieniają tego pliku. Obie fazy TK zapisuj osobno, jeśli są dostępne.
+Ponowne obliczenie tworzy nowy folder i zaczyna nowy przegląd. Zapisany CSV
+nie jest automatycznie wczytywany przy ponownym otwarciu sceny.
+
+Dodawanie nowego złogu (także po wyniku 0 mm³)
+Jeśli ognisko znajduje się na liście, wybierz Włącz i ewentualnie popraw obrys.
+Jeśli go nie ma, znajdź złóg na TK, ustaw przekrój i wybierz Nowy złóg – prawa
+lub Nowy złóg – lewa zgodnie ze stroną pacjenta. Program centruje wybraną nerkę.
+1. Przesuń ramkę 3D na jeden złóg i dopasuj jej rozmiar w trzech przekrojach.
+2. Wybierz próg >250 HU (domyślny), >200, >150 lub >100 HU.
+3. Sprawdź automatyczny różowy podgląd i objętość. Wszystkie różowe obszary
+   w ramce liczą się jako jeden złóg. Wyklucz kość i sąsiednie złogi.
+   Program pomija woksele z aktualnych i początkowych masek innych ognisk.
+4. Kliknij „Zastosuj obrys” lub „Anuluj”.
+Po zatwierdzeniu możesz użyć opcji „Powiększ obrys” lub „Pomniejsz obrys”.
+Zakres edycji jest lokalny wokół
+wybranej nerki. Obrys nie może dotykać brzegu siatki ani nakładać się na inne ogniska.
+Zastosuj obrys dodaje złóg do kolumny „Aktualna (automatyczna po ręcznej korekcie)” i przelicza HU. Anuluj odrzuca szkic.
+Wyłącz pomija wpis, Przywróć obrys odtwarza pierwszy zapisany kształt ręczny.
+Po zapisaniu błędnego złogu wybierz go na liście, kliknij „Usuń ręcznie dodany złóg” i potwierdź stronę oraz numer.
+Usunięcie obejmuje cały wpis z jego korektami i zwalnia miejsce do ponownego
+rysowania. Program odświeża objętości, HU i LithoQuant.csv. Zbiorcza segmentacja jest aktualizowana. Aby tylko pominąć złóg, wybierz Wyłącz.
+Przy korekcie złogu automatycznego użyj Przywróć obrys.
+Złóg ręczny nie zmienia pierwotnego wyniku automatycznego.
+Po aktualizacji zastąp cały folder LithoQuant przy zamkniętym Slicerze.
+
+4a. Korekta istniejącego złogu
+Wybór ogniska ustawia Four-up: osiowo, strzałkowo i czołowo. Pole widzenia
+oznacza krótszy wymiar widoku: 35 mm (większe powiększenie), 60 mm (domyślnie),
+100 mm lub Cała TK. Dla dużego złogu pole może być większe, aby zmieścić obrys.
+Przy dużym powiększeniu nie przybywa szczegółów w źródłowej TK.
+
+Rozszerz do 2 mm – bez rysowania, wybierz ognisko i próg HU z listy (również ponownie
+ten sam próg). Różowy kolor pokazuje tylko proponowany przyrost. Spacja ukrywa
+lub pokazuje obie maski. Obejrzyj granicę w trzech przekrojach, zwłaszcza przy
+kości. Próg jest ścisły (>). Rozrost obejmuje sąsiadów połączonych ścianą
+do 2 mm od zapisanej maski, bez obrysów pozostałych ognisk. Nie klasyfikuje
+tkanek i może objąć inne struktury. Limit 2 mm to ustawienie eksperymentalne.
+Podgląd pokazuje objętość przed i po korekcie oraz przyrost w mm³ i procentach
+względem ostatnio zapisanego obrysu wybranego ogniska. Przy wzroście o co najmniej
+100% pojawia się komunikat. Dla małych złogów sprawdź też bezwzględną zmianę
+w mm³. Próg 100 HU jest eksperymentalny.
+Zmiana progu zastępuje podgląd. Zastosuj rozszerzenie zapisuje nową maskę,
+aktualizuje HU i objętość, zachowuje decyzję Włącz/Wyłącz. Następna korekta
+liczy się od nowej maski. Wyższy próg nie zmniejsza zapisanego obrysu.
+Odrzuć podgląd, zmiana ogniska lub rozpoczęcie korekty obwiednią odrzuca propozycję.
+Przywróć obrys cofa wszystkie korekty wybranego złogu.
+
+Korekta miejscowa za pomocą Obwiedni 3D
+1. Wybierz ognisko i kliknij „Powiększ obrys” lub „Pomniejsz obrys”.
+   Ustaw próg >250 HU (domyślnie), >200, >150 albo >100 HU.
+2. „Powiększ obrys” od razu otwiera ramkę przy wybranym złogu. Przesuń ją
+   i dopasuj do fragmentu w trzech przekrojach. Podgląd odświeża się po zmianie
+   ramki lub progu. Różowy kolor pokazuje tylko przyrost w ramce.
+   Wszystkie woksele powyżej progu w ramce na siatce pomiarowej
+   mogą wejść do wyniku, także odłączone fragmenty. Sprawdź, czy nie obejmujesz kości.
+   Część wspólna z aktualną maską jest liczona raz. Program pomija obszary
+   zajęte przez inne ogniska i ich pierwotne maski. Przyrost 0 blokuje zapis.
+   „Pomniejsz obrys” – obrysuj fragment na jednej warstwie, zamknij prawym
+   przyciskiem i wybierz „Obwiednia 3D”. Dopasuj ramkę i kliknij „Podgląd 3D”.
+   Usuwany jest spójny obszar istniejącej maski powyżej progu wskazany obrysem.
+   Żółta maska pokazuje cały złóg po korekcie. Poza ramką maska pozostaje bez zmian.
+3. Sprawdź maskę i objętość przed i po zmianie. Kliknij „Zastosuj obrys”
+   i potwierdź zmianę. Odpowiedź „Nie” pozostawia podgląd do dalszej edycji.
+   Anuluj odrzuca korektę. Wycięte części pozostają jednym wpisem,
+   nawet gdy po korekcie są rozłączne. Nie można nakładać obrysu na inne ogniska.
+4. Znak plus/minus pozostaje bez zmian. Jeśli wykluczone ognisko po korekcie
+   ma wejść do wyniku, użyj Włącz. Aby usunąć całe ognisko z sumy, wybierz Wyłącz.
+5. Przywróć obrys cofa wszystkie korekty kształtu wybranego ogniska do pierwotnego obrysu.
+   Przycisk z dopiskiem „auto” przywraca tylko decyzję wliczenia. LithoQuant.csv wskazuje ID segmentu i pierwotną objętość.
+   Nie sumuj plików z folderu. Wynik po korekcie odczytaj z wierszy SUMA.
+   Zakończ edycję przed zmianą sceny. Nie zmieniaj transformacji ani węzłów ręcznie.
+
+4b. Ognisko graniczne i wynik częściowy
+Gdy ognisko dosięga granicy początkowego pola (zapas 20 mm), program próbuje
+poszerzyć je do dwóch razy, po maks. 20 mm na dotkniętą stronę, z ograniczeniem
+do dostępnej TK i limitu rozmiaru. Nie jest to poszerzenie maski nerki.
+Suma automatyczna pomija ogniska graniczne. Sprawdź każdy taki wpis.
+Zero przy ostrzeżeniu nie oznacza braku złogów. Nie traktuj takiego wyniku
+jako kompletnego pomiaru ani nie włączaj go bez weryfikacji do porównań z KSC.
+POSZERZONE — maska mieści się w nowym polu. Obejrzyj cały obiekt, także pod kątem
+połączenia z kością. W razie potrzeby popraw obrys. Włącz dolicza wynik po wyborze.
+UCIĘTE — objętość dotyczy tylko widocznego fragmentu. Po sprawdzeniu maski wybierz Włącz i potwierdź doliczenie fragmentu do aktualnej sumy. Wyłącz cofa decyzję. Wynik automatyczny pozostaje bez zmian. Edycja obrysu i Dmax są niedostępne. Sprawdź na pełnej TK. Jeśli to złóg, wykonaj osobny pełny pomiar.
+Przy ponawianiu możesz użyć pełnej anatomii z tego samego badania: odznacz
+Uruchom TotalSegmentator i wybierz odpowiednią segmentację (patrz punkt 2).
+Nie wybieraj jako anatomii maski samych ognisk.
+
+4c. Statystyki HU
+Panel HU: wiersze Prawa, Lewa i Obie obejmują tylko aktualnie wliczone ogniska.
+Wiersz z numerem pokazuje wybrane ognisko nawet przy jego wyłączeniu.
+Po edycji widoczne są też statystyki sprzed korekty. UCIĘTE: HU tylko fragmentu.
+Średnia, SD populacyjne (dzielnik N), maksimum i minimum pochodzą z tych samych
+wokseli, z których liczona jest objętość. Siatka LQ 0,5 mm, interpolacja liniowa,
+obcięcie do całkowitych HU w kierunku zera. Nie są to wartości z natywnej siatki TK.
+Po korekcie HU są liczone z końcowej maski, także dla wartości poniżej 250 HU.
+Dla jednego woksela SD=0, dla braku wliczonych wokseli brak statystyk.
+Wspólne statystyki dotyczą połączonych wokseli, bez uśredniania średnich złogów.
+W LithoQuant.csv: Ognisko – bieżący obrys; SUMA – jedna nerka; ŁĄCZNIE – obie.
+Nie dodawaj tych wierszy do siebie. Pierwotnie – obrys automatyczny danego ogniska;
+LQ – pierwotny wynik automatyczny 8.0.
+Zgodność wartości HU z KSC wymaga porównania na tej samej serii i masce.
+
+5. Gdy coś nie działa
+Brak modułu: sprawdź ścieżkę, restart i View > Error Log. Przy braku SciPy w konsoli
+Python Slicera wykonaj slicer.util.pip_install("scipy") i uruchom ponownie.
+Błąd automatycznej segmentacji: wykonaj total ręcznie i użyj trybu z punktu 2.
+Nie wybieraj maski KSC, wyciętego obrazu, samych nerek ani wielowarstwowej segmentacji.
+Przy błędzie geometrii sprawdź serię i transformacje. Nie przypisuj masek na siłę.
+Testy: zgodność masek wyjściowych z wcześniejszymi plikami ARS024 i ARS025 dla
+gotowej anatomii; eksport CSV sprawdzony z symulacją API. Interfejs i automatyczne
+wywołanie TotalSegmentatora wymagają testu w rzeczywistym Slicerze.
+
+6. Porównanie trybów w 1.9.7
+Domyślnie wybrany jest tryb Fast. TotalSegmentator automatycznie wybiera urządzenie.
+Zaznacz Force CPU, aby wymusić pracę na procesorze. Przy gotowej anatomii tryb i CPU są nieaktywne.
+Dla tej samej TK i kodu wykonaj osobno Fast, Normal, Faster. Zachowaj to samo ustawienie Force CPU we wszystkich próbach.
+Jeśli Faster jest niedostępny, program zgłosi problem zamiast podmieniać tryb.
+Każdy pomiar tworzy osobny katalog. LithoQuant.csv zawiera tryb, ustawienie CPU,
+czas TS (łącznie z inicjalizacją i ewentualnym pobraniem wag), czas silnika LQ
+z zapisem jego plików, czas całkowity do wczytania masek oraz obie objętości LQ.
+Przy gotowej anatomii czas TS i CPU są puste. Łącznie obejmuje też eksport danych.
+Dla porównania szybkości powtórz pomiar po pierwszym pobraniu wag dla danego trybu.
+Po każdym przebiegu porównaj lokalizacje ognisk, nie tylko sumy.
+
+1.9.7 | Dodatkowe pomiary HU
+Core50: średnia HU centralnych 50% wokseli każdego obrysu na siatce 0,5 mm.
+Połowę zaokrąglamy w górę, przy jednakowej odległości od tła stosujemy wagi proporcjonalne.
+Suma waży ogniska według liczby wybranych wokseli.
+P95: 95. percentyl HU wszystkich oryginalnych wokseli TK, których środki znajdują się
+w obrysie (najbliższy sąsiad), bez dodatkowego progu. Sumy łączą próbki, nie percentyle.
+CSV: N TK to liczba tych wokseli. * oznacza 1–4 (próg orientacyjny), brak próbek = puste P95.
+Przy sumowaniu drobne ogniska bez próbek źródłowych nie wnoszą wartości do P95.
+Nowe kolumny dotyczą bieżących obrysów, w sumach tylko wliczonych. Wyniki badawcze.
+
+Dmax 3D (mm): największa odległość między środkami odsłoniętych ścian wokseli bieżącej maski ogniska. W wierszach zbiorczych podano największą średnicę spośród wliczonych ognisk. Dla uciętych fragmentów brak pomiaru. Najedź na wiersz (!) na liście ognisk, aby zobaczyć przyczynę oznaczenia pierwotnej maski.
+
+W podglądzie UKM na lewym obrazie TK bez kontrastu obok wliczonych złogów widać ich numery z listy ognisk.
+W widoku 3D żółte numery odpowiadają liście ognisk dla danej nerki. Przy nakładaniu się złogów obróć model. Gdy brakuje miejsca, numer może zostać ukryty.
+
+Alpha 14. Filtr UKM działa automatycznie tylko na podglądzie. Używa maski nerki z segmentacji anatomii i sprawdza sąsiedztwo dużych gęstych struktur w TK bez kontrastu. Nie zmienia pomiarów złogów. Na siatce 1 mm zachowuje całe składowe z co najmniej 25 wokselami w nerce lub do 10 mm od niej. Odrzuca też składowe, gdy co najmniej 75% wokseli leży w sąsiedztwie dużej gęstej struktury dochodzącej do krawędzi pola i poniżej 10% leży w masce nerki. Filtr może pominąć oddzielnie zakontrastowany fragment lub zachować artefakt połączony z UKM. Porównaj z obiema seriami TK. Po aktualizacji powtórz rekonstrukcję. Tylko do badań.
+
+Podczas edycji wybierz pole widzenia 35, 60 lub 100 mm. Mniejsza wartość daje większe powiększenie. Zmiana skali zachowuje bieżące przekroje. Po zakończeniu edycji lista pola widzenia wraca do ustawienia przeglądu.
